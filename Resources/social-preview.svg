@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181b" stroke-width="1"/>
+    </pattern>
+    <clipPath id="iconClip"><rect x="0" y="0" width="152" height="152" rx="22"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="#09090b"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect x="40" y="40" width="1200" height="560" rx="16" fill="none" stroke="#27272a" stroke-width="1.5"/>
+
+  <text x="88" y="116" fill="#a1a1aa" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3">UNREAL ESSENTIAL SUITE</text>
+  <line x1="88" y1="138" x2="1192" y2="138" stroke="#27272a" stroke-width="1"/>
+
+  <g transform="translate(84,212)">
+    <rect width="152" height="152" rx="22" fill="#000000" stroke="#3f3f46" stroke-width="2"/>
+    <image href="data:image/png;base64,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" x="0" y="0" width="152" height="152" clip-path="url(#iconClip)"/>
+  </g>
+
+  <text x="276" y="274" fill="#fafafa" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700">GameplayQuestFramework</text>
+  <text x="276" y="324" fill="#a1a1aa" font-family="Segoe UI, Arial, sans-serif" font-size="24">Zero-tick GameplayTag event routing, FFastArray &amp; dual saves</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">
+    <rect x="276" y="360" width="128" height="44" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="340" y="388" fill="#fafafa" text-anchor="middle">UE 5.8+</text>
+
+    <rect x="420" y="360" width="236" height="44" rx="8" fill="#052e16" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="538" y="388" fill="#4ade80" text-anchor="middle">33/33 Tests Passing</text>
+
+    <rect x="672" y="360" width="148" height="44" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="746" y="388" fill="#e4e4e7" text-anchor="middle">MIT License</text>
+
+    <rect x="836" y="360" width="196" height="44" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="934" y="388" fill="#e4e4e7" text-anchor="middle">Win64 Pre-Built</text>
+  </g>
+
+  <line x1="88" y1="504" x2="1192" y2="504" stroke="#27272a" stroke-width="1"/>
+  <text x="88" y="550" fill="#71717a" font-family="Consolas, monospace" font-size="18">github.com/1SHAMAY1/Plugin-GameplayQuestFramework</text>
+  <text x="1192" y="550" fill="#71717a" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="end">v1.0.0  |  Runtime Module</text>
+</svg>
