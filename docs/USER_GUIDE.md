@@ -192,131 +192,131 @@ A: Start a dedicated server session with 2 players. Have Player 1 accept a quest
 
 ---
 
-## Complete C++ & Blueprint API Reference (Extracted from Headers)
+## Complete C++ & Blueprint API Reference
 
-> Exact function signatures extracted directly from `Source/**/Public/*.h` (zero unverified names).
+> Verified directly from `Source/**/Public/*.h`. Every signature, access flag, and description below matches the actual header declarations.
 
-### `UGameplayObjectiveDefinition` (`Source\GameplayQuestFramework\Public\GameplayObjectiveDefinition.h`)
+### `UGameplayObjectiveDefinition` (`Source/GameplayQuestFramework/Public/GameplayObjectiveDefinition.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `virtual FGameplayTag GetEventChannelTag_Implementation() const` | BP Pure |
-| `virtual bool MatchesEvent_Implementation(const FGameplayQuestEventPayload& Payload) const` | BP Native Event |
-| `virtual int32 EvaluateProgressYield_Implementation(const FGameplayQuestEventPayload& Payload) const` | BP Native Event |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `FGameplayTag GetEventChannelTag() const` | BP Native Event | Primary event channel this objective subscribes to on the zero-tick event bus. |
+| `bool MatchesEvent(const FGameplayQuestEventPayload& Payload) const` | BP Native Event | Evaluates whether an incoming event payload matches this objective's criteria. |
+| `int32 EvaluateProgressYield(const FGameplayQuestEventPayload& Payload) const` | BP Native Event | Evaluates how much progress an incoming event yields (default is Payload.Quantity). |
 
-### `UGameplayQuestDataSubsystem` (`Source\GameplayQuestFramework\Public\GameplayQuestDataSubsystem.h`)
+### `UGameplayQuestDataSubsystem` (`Source/GameplayQuestFramework/Public/GameplayQuestDataSubsystem.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Resolve a Quest Definition asset by its primary tag in O(1). */ UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Quest Framework\|Registry") UGameplayQuestDefinition* GetQuestDefinition(const FGameplayTag& QuestTag) const` | BP Callable |
-| `/** Scan and register all quest definitions from asset registry. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Registry") void ScanAndRegisterAllQuests()` | BP Pure |
-| `// ------------------------------------------------------------------------- // Cross-World Level Travel Cache Engine // ------------------------------------------------------------------------- /** * Stashes active quest states into the GameInstance travel cache before a level change. * Keyed by PlayerGuid (or controller unique net ID) to support coop and dedicated servers. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Travel") void CachePlayerQuestsForTravel(const FGuid& PlayerGuid, const TArray<uint8>& SerializedBuffer)` | BP Callable |
-| `/** * Restores and removes active quest states from the travel cache upon landing in a new world. * Returns true if cached data was found and restored. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Travel") bool RestorePlayerQuestsFromTravel(const FGuid& PlayerGuid, TArray<uint8>& OutSerializedBuffer)` | BP Callable |
-| `/** Checks whether there is active cached travel data for a player. */ UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Quest Framework\|Travel") bool HasTravelCacheForPlayer(const FGuid& PlayerGuid) const` | BP Callable |
-| `/** Clears travel cache for a single player. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Travel") void InvalidateTravelCache(const FGuid& PlayerGuid)` | BP Pure |
-| `/** Clears all travel caches across all players. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Travel") void InvalidateAllTravelCaches()` | BP Callable |
-| `/** Returns total count of registered quest assets. */ int32 GetRegisteredQuestCount() const` | BP Callable |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `void RegisterQuestDefinition(const FGameplayTag& QuestTag, UGameplayQuestDefinition* QuestAsset)` | BP Callable | Register a Quest Definition asset under its primary identifier tag. |
+| `UGameplayQuestDefinition* GetQuestDefinition(const FGameplayTag& QuestTag) const` | BP Pure | Resolve a Quest Definition asset by its primary tag in O(1). |
+| `void ScanAndRegisterAllQuests()` | BP Callable | Scan and register all quest definitions from asset registry. |
+| `void CachePlayerQuestsForTravel(const FGuid& PlayerGuid, const TArray<uint8>& SerializedBuffer)` | BP Callable | Stashes active quest states into the GameInstance travel cache before a level change. Keyed by PlayerGuid (or controller unique net ID) to support coop and dedicated servers. |
+| `bool RestorePlayerQuestsFromTravel(const FGuid& PlayerGuid, TArray<uint8>& OutSerializedBuffer)` | BP Callable | Restores and removes active quest states from the travel cache upon landing in a new world. Returns true if cached data was found and restored. |
+| `bool HasTravelCacheForPlayer(const FGuid& PlayerGuid) const` | BP Pure | Checks whether there is active cached travel data for a player. |
+| `void InvalidateTravelCache(const FGuid& PlayerGuid)` | BP Callable | Clears travel cache for a single player. |
+| `void InvalidateAllTravelCaches()` | BP Callable | Clears all travel caches across all players. |
 
-### `UGameplayQuestDefinition` (`Source\GameplayQuestFramework\Public\GameplayQuestDefinition.h`)
+### `UGameplayQuestDefinition` (`Source/GameplayQuestFramework/Public/GameplayQuestDefinition.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Retrieves the active objectives for a given stage index. */ UFUNCTION(BlueprintCallable, Category = "Quest Definition\|Query") void GetObjectivesForStage(int32 StageIndex, TArray<UGameplayObjectiveDefinition*>& OutObjectives) const` | BP Callable |
-| `/** Native Asset Type for Asset Manager discovery. */ virtual FPrimaryAssetId GetPrimaryAssetId() const override` | BP Callable |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `bool CanAcceptQuest(const FGameplayTagContainer& PlayerContextTags) const` | BP Callable | Checks whether a player carrying a set of tags meets the prerequisite query to accept this quest. |
+| `void GetObjectivesForStage(int32 StageIndex, TArray<UGameplayObjectiveDefinition*>& OutObjectives) const` | BP Callable | Retrieves the active objectives for a given stage index. |
 
-### `UGameplayQuestEventSubsystem` (`Source\GameplayQuestFramework\Public\GameplayQuestEventSubsystem.h`)
+### `UGameplayQuestEventSubsystem` (`Source/GameplayQuestFramework/Public/GameplayQuestEventSubsystem.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Returns current world zone tag. */ UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Quest Framework\|World") FGameplayTag GetWorldZoneTag() const` | BP Callable |
-| `/** Subscribe a Quest Manager to receive notifications for a specific event tag. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|EventBus") void RegisterEventListener(const FGameplayTag& EventTag, UGameplayQuestManagerComponent* Listener)` | BP Pure |
-| `/** Unsubscribe a Quest Manager from a specific event tag. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|EventBus") void UnregisterEventListener(const FGameplayTag& EventTag, UGameplayQuestManagerComponent* Listener)` | BP Callable |
-| `/** Remove a Quest Manager from all event channels (called on quest manager destroy/deactivation). */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|EventBus") void UnregisterAllForListener(UGameplayQuestManagerComponent* Listener)` | BP Callable |
-| `/** Dispatches an event payload to all interested listeners matching the payload's EventTag. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|EventBus") void BroadcastQuestEvent(UPARAM(ref) FGameplayQuestEventPayload& Payload)` | BP Callable |
-| `/** Returns the number of registered listeners for an event tag. */ int32 GetListenerCountForTag(const FGameplayTag& EventTag) const` | BP Callable |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `void SetWorldZoneTag(const FGameplayTag& InZoneTag)` | BP Callable | Set or override the zone tag stamped onto events generated within this world. |
+| `FGameplayTag GetWorldZoneTag() const` | BP Pure | Returns current world zone tag. |
+| `void RegisterEventListener(const FGameplayTag& EventTag, UGameplayQuestManagerComponent* Listener)` | BP Callable | Subscribe a Quest Manager to receive notifications for a specific event tag. |
+| `void UnregisterEventListener(const FGameplayTag& EventTag, UGameplayQuestManagerComponent* Listener)` | BP Callable | Unsubscribe a Quest Manager from a specific event tag. |
+| `void UnregisterAllForListener(UGameplayQuestManagerComponent* Listener)` | BP Callable | Remove a Quest Manager from all event channels (called on quest manager destroy/deactivation). |
+| `void BroadcastQuestEvent(UPARAM(ref) FGameplayQuestEventPayload& Payload)` | BP Callable | Dispatches an event payload to all interested listeners matching the payload's EventTag. |
 
-### `UGameplayQuestFunctionLibrary` (`Source\GameplayQuestFramework\Public\GameplayQuestFunctionLibrary.h`)
+### `UGameplayQuestFunctionLibrary` (`Source/GameplayQuestFramework/Public/GameplayQuestFunctionLibrary.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Broadcast a Kill event across the quest system. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Events", meta = (WorldContext = "WorldContextObject")) static void BroadcastKillEvent( const UObject* WorldContextObject, AActor* Killer, AActor* Victim, FGameplayTag VictimTag )` | BP Pure |
-| `static void BroadcastKillEvent( const UObject* WorldContextObject, AActor* Killer, AActor* Victim, FGameplayTag VictimTag )` | BP Callable |
-| `static void BroadcastCollectEvent( const UObject* WorldContextObject, AActor* Collector, FGameplayTag ItemTag, int32 Quantity = 1 )` | BP Callable |
-| `static void BroadcastInteractEvent( const UObject* WorldContextObject, AActor* Interactor, AActor* TargetActor, FGameplayTag InteractTag )` | BP Callable |
-| `static void BroadcastAreaReachedEvent( const UObject* WorldContextObject, AActor* InstigatorPawn, FGameplayTag AreaTag )` | BP Callable |
-| `static void BroadcastQuestEvent( const UObject* WorldContextObject, const FGameplayQuestEventPayload& Payload )` | BP Callable |
-| `/** Returns true if the actor's quest status matches or descends from the specified status tag. */ UFUNCTION(BlueprintPure, Category = "Quest Framework\|Query") static bool HasQuestStatus(const AActor* TargetActor, FGameplayTag QuestTag, FGameplayTag StatusTag)` | BP Pure |
-| `}` | BP Pure |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `static UGameplayQuestManagerComponent* GetQuestManager(const AActor* TargetActor)` | BP Pure | Resolves the UGameplayQuestManagerComponent for a target actor. Queries IGameplayQuestManagerInterface first ($O(1)$), then checks Controller/PlayerState if TargetActor is a Pawn, and finally falls back to FindComponentByClass. |
+| `static void BroadcastKillEvent(const UObject* WorldContextObject, AActor* Killer, AActor* Victim, FGameplayTag VictimTag)` | BP Callable | Broadcast a Kill event across the quest system. |
+| `static void BroadcastCollectEvent(const UObject* WorldContextObject, AActor* Collector, FGameplayTag ItemTag, int32 Quantity = 1)` | BP Callable | Broadcast an Item Collect event across the quest system. |
+| `static void BroadcastInteractEvent(const UObject* WorldContextObject, AActor* Interactor, AActor* TargetActor, FGameplayTag InteractTag)` | BP Callable | Broadcast an Interaction event across the quest system. |
+| `static void BroadcastAreaReachedEvent(const UObject* WorldContextObject, AActor* InstigatorPawn, FGameplayTag AreaTag)` | BP Callable | Broadcast an Area Reached event across the quest system. |
+| `static void BroadcastQuestEvent(const UObject* WorldContextObject, const FGameplayQuestEventPayload& Payload)` | BP Callable | Generic event broadcaster taking an extensible FGameplayQuestEventPayload. |
+| `static FGameplayTag GetQuestStatus(const AActor* TargetActor, FGameplayTag QuestTag)` | BP Pure | Query the lifecycle status tag of a quest for an actor. |
+| `static bool HasQuestStatus(const AActor* TargetActor, FGameplayTag QuestTag, FGameplayTag StatusTag)` | BP Pure | Returns true if the actor's quest status matches or descends from the specified status tag. |
 
-### `UGameplayQuestManagerComponent` (`Source\GameplayQuestFramework\Public\GameplayQuestManagerComponent.h`)
+### `UGameplayQuestManagerComponent` (`Source/GameplayQuestFramework/Public/GameplayQuestManagerComponent.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Server-authoritative request to advance objective progress directly. */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Quest Framework\|Lifecycle") bool AdvanceObjectiveProgress(const FGameplayTag& QuestTag, const FGameplayTag& ObjectiveTag, int32 ProgressAmount)` | BP Callable |
-| `/** Server-authoritative request to complete an active quest and grant rewards. */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Quest Framework\|Lifecycle") bool CompleteQuest(const FGameplayTag& QuestTag)` | BP Callable |
-| `/** Server-authoritative request to fail an active quest. */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Quest Framework\|Lifecycle") bool FailQuest(const FGameplayTag& QuestTag, const FGameplayTag& FailureReasonTag)` | BP Callable |
-| `/** Server-authoritative request to abandon an active quest. */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Quest Framework\|Lifecycle") bool AbandonQuest(const FGameplayTag& QuestTag)` | BP Callable |
-| `// ------------------------------------------------------------------------- // Event Bus Processing // ------------------------------------------------------------------------- /** Dispatch a quest event to this manager for objective evaluation. */ virtual void ProcessQuestEvent(const FGameplayQuestEventPayload& Payload)` | BP Callable |
-| `/** Checks whether the quest currently matches a specific status tag or parent status tag. */ UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Quest Framework\|Query") virtual bool HasQuestStatus(const FGameplayTag& QuestTag, const FGameplayTag& StatusTag) const` | BP Pure |
-| `/** Returns true if the quest has completed. */ UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Quest Framework\|Query") bool IsQuestCompleted(const FGameplayTag& QuestTag) const` | BP Pure |
-| `/** Returns true if the quest has failed. */ UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Quest Framework\|Query") bool IsQuestFailed(const FGameplayTag& QuestTag) const` | BP Pure |
-| `/** Returns true if the quest is actively in progress. */ UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Quest Framework\|Query") bool IsQuestActive(const FGameplayTag& QuestTag) const` | BP Pure |
-| `/** Retrieves the active quest record for a given quest tag. */ const FGameplayQuestRecord* GetActiveQuestRecord(const FGameplayTag& QuestTag) const` | BP Pure |
-| `UFUNCTION() virtual void OnRep_FailedQuestTags(const FGameplayTagContainer& OldTags)` | C++ / UObject |
-| `// ------------------------------------------------------------------------- // Delegates (Local Client & Server Observers) // ------------------------------------------------------------------------- UPROPERTY(BlueprintAssignable, Category = "Quest Framework\|Delegates") FOnQuestStatusChanged OnQuestStatusChanged` | C++ / UObject |
-| `/** Hydrates active quest data from GameInstance data subsystem upon arriving in new world. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Travel") bool HydrateFromTravelCache(const FGuid& PlayerGuid)` | BP Callable |
-| `// ------------------------------------------------------------------------- // Dual Persistence (Local Binary & Cloud Database JSON) // ------------------------------------------------------------------------- /** Exports all active, completed, and failed quests into a POD save data struct. */ UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Quest Framework\|Persistence") FGameplayQuestSaveData ExportSaveData(const FGuid& CharacterGuid) const` | BP Callable |
-| `/** Hydrates the entire quest manager from a POD save data struct. */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Persistence") bool ImportSaveData(const FGameplayQuestSaveData& InSaveData)` | BP Pure |
-| `/** Registers an active in-memory quest definition (used by runtime systems or tests). */ UFUNCTION(BlueprintCallable, Category = "Quest Framework\|Query") void RegisterRuntimeQuestDefinition(UGameplayQuestDefinition* QuestDef)` | BP Callable |
-| `protected: /** Replicated list of active quests using FFastArraySerializer. */ UPROPERTY(Replicated) FGameplayQuestRecordList ActiveQuestList` | BP Callable |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `bool AcceptQuest(UGameplayQuestDefinition* QuestDefinition)` | BP Callable, Authority Only | Server-authoritative request to accept a quest. |
+| `bool AdvanceObjectiveProgress(const FGameplayTag& QuestTag, const FGameplayTag& ObjectiveTag, int32 ProgressAmount)` | BP Callable, Authority Only | Server-authoritative request to advance objective progress directly. |
+| `bool CompleteQuest(const FGameplayTag& QuestTag)` | BP Callable, Authority Only | Server-authoritative request to complete an active quest and grant rewards. |
+| `bool FailQuest(const FGameplayTag& QuestTag, const FGameplayTag& FailureReasonTag)` | BP Callable, Authority Only | Server-authoritative request to fail an active quest. |
+| `bool AbandonQuest(const FGameplayTag& QuestTag)` | BP Callable, Authority Only | Server-authoritative request to abandon an active quest. |
+| `virtual FGameplayTag GetQuestStatus(const FGameplayTag& QuestTag) const` | BP Pure | Returns current lifecycle status tag of a given quest (e.g. Quest.Status.Active, Completed, NotStarted). |
+| `virtual bool HasQuestStatus(const FGameplayTag& QuestTag, const FGameplayTag& StatusTag) const` | BP Pure | Checks whether the quest currently matches a specific status tag or parent status tag. |
+| `bool IsQuestCompleted(const FGameplayTag& QuestTag) const` | BP Pure | Returns true if the quest has completed. |
+| `bool IsQuestFailed(const FGameplayTag& QuestTag) const` | BP Pure | Returns true if the quest has failed. |
+| `bool IsQuestActive(const FGameplayTag& QuestTag) const` | BP Pure | Returns true if the quest is actively in progress. |
+| `virtual void OnRep_CompletedQuestTags(const FGameplayTagContainer& OldTags)` | C++ / UObject | — |
+| `virtual void OnRep_FailedQuestTags(const FGameplayTagContainer& OldTags)` | C++ / UObject | — |
+| `void PrepareForTravel(const FGuid& PlayerGuid)` | BP Callable | Prepares and caches active quest data into GameInstance data subsystem before level travel. |
+| `bool HydrateFromTravelCache(const FGuid& PlayerGuid)` | BP Callable | Hydrates active quest data from GameInstance data subsystem upon arriving in new world. |
+| `FGameplayQuestSaveData ExportSaveData(const FGuid& CharacterGuid) const` | BP Pure | Exports all active, completed, and failed quests into a POD save data struct. |
+| `bool ImportSaveData(const FGameplayQuestSaveData& InSaveData)` | BP Callable | Hydrates the entire quest manager from a POD save data struct. |
+| `void RegisterRuntimeQuestDefinition(UGameplayQuestDefinition* QuestDef)` | BP Callable | Registers an active in-memory quest definition (used by runtime systems or tests). |
 
-### `UGameplayQuestItemReward` (`Source\GameplayQuestFramework\Public\GameplayQuestReward.h`)
+### `UGameplayQuestReward` (`Source/GameplayQuestFramework/Public/GameplayQuestReward.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `virtual void GrantReward_Implementation(AActor* Recipient)` | BP Native Event |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `void GrantReward(AActor* Recipient)` | BP Native Event | Grants the reward to the recipient actor (PlayerState/Pawn/Controller). |
 
-### `AGameplayQuestTriggerVolume` (`Source\GameplayQuestFramework\Public\GameplayQuestTriggerVolume.h`)
+### `AGameplayQuestTriggerVolume` (`Source/GameplayQuestFramework/Public/GameplayQuestTriggerVolume.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Manually trigger this volume with a specific overlapping actor. */ UFUNCTION(BlueprintCallable, Category = "Quest Trigger") bool TriggerForActor(AActor* OverlappingActor)` | BP Pure |
-| `/** Resets trigger history so actors can trigger it again. */ UFUNCTION(BlueprintCallable, Category = "Quest Trigger") void ResetTriggerState()` | BP Callable |
-| `protected: virtual void PostInitializeComponents() override` | BP Callable |
-| `/** Set of actors that have already triggered this volume. */ UPROPERTY(Transient) TSet<TWeakObjectPtr<AActor>> TriggeredActors` | C++ / UObject |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `UShapeComponent* GetCollisionShape() const` | BP Pure | Returns the active collision shape component. |
+| `bool TriggerForActor(AActor* OverlappingActor)` | BP Callable | Manually trigger this volume with a specific overlapping actor. |
+| `void ResetTriggerState()` | BP Callable | Resets trigger history so actors can trigger it again. |
+| `virtual void OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)` | C++ / UObject | — |
 
-### `UGameplayQuestGiverInterface` (`Source\GameplayQuestFramework\Public\Interfaces\IGameplayQuestGiverInterface.h`)
+### `IGameplayQuestGiverInterface` (`Source/GameplayQuestFramework/Public/Interfaces/IGameplayQuestGiverInterface.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Returns current visual marker/dialogue state tag (e.g. Quest.Giver.State.Available, InProgress, ReadyToTurnIn). */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Quest Framework\|Giver") FGameplayTag GetQuestGiverStateTag(const AActor* Interactor) const` | BP Native Event |
-| `}` | BP Native Event |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `void GetOfferedQuests(const AActor* Interactor, TArray<FGameplayTag>& OutQuests) const` | BP Native Event | Returns all quest tags offered by this giver to the specified interactor. |
+| `FGameplayTag GetQuestGiverStateTag(const AActor* Interactor) const` | BP Native Event | Returns current visual marker/dialogue state tag (e.g. Quest.Giver.State.Available, InProgress, ReadyToTurnIn). |
 
-### `UGameplayQuestInteractable` (`Source\GameplayQuestFramework\Public\Interfaces\IGameplayQuestInteractable.h`)
+### `IGameplayQuestInteractable` (`Source/GameplayQuestFramework/Public/Interfaces/IGameplayQuestInteractable.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Returns true if the Interactor is allowed to interact with this target. */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Quest Framework\|Interaction") bool CanInteract(const AActor* Interactor) const` | BP Native Event |
-| `/** Called when interaction with this target occurs. */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Quest Framework\|Interaction") void OnQuestInteraction(AActor* Interactor)` | BP Native Event |
-| `}` | BP Native Event |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `FGameplayTag GetInteractableTag() const` | BP Native Event | Returns the interaction tag identifying this actor (e.g. Quest.Target.Interact.OldChest). |
+| `bool CanInteract(const AActor* Interactor) const` | BP Native Event | Returns true if the Interactor is allowed to interact with this target. |
+| `void OnQuestInteraction(AActor* Interactor)` | BP Native Event | Called when interaction with this target occurs. |
 
-### `UGameplayQuestManagerInterface` (`Source\GameplayQuestFramework\Public\Interfaces\IGameplayQuestManagerInterface.h`)
+### `IGameplayQuestManagerInterface` (`Source/GameplayQuestFramework/Public/Interfaces/IGameplayQuestManagerInterface.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `}` | BP Native Event |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `UGameplayQuestManagerComponent* GetQuestManagerComponent() const` | BP Native Event | Get the Quest Manager component associated with this actor. |
 
-### `UGameplayQuestPartyProvider` (`Source\GameplayQuestFramework\Public\Interfaces\IGameplayQuestPartyProvider.h`)
+### `IGameplayQuestPartyProvider` (`Source/GameplayQuestFramework/Public/Interfaces/IGameplayQuestPartyProvider.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `/** Fills OutMembers with all active actors currently in the same party as Requester. */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Quest Framework\|Party") void GetPartyMembers(const AActor* Requester, TArray<AActor*>& OutMembers) const` | BP Native Event |
-| `/** Returns true if ActorA and ActorB belong to the same active party. */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Quest Framework\|Party") bool AreInSameParty(const AActor* ActorA, const AActor* ActorB) const` | BP Native Event |
-| `/** Returns the current zone scope tag of a party member for cross-world co-op isolation. */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Quest Framework\|Party") FGameplayTag GetMemberZoneTag(const AActor* PartyMember) const` | BP Native Event |
-| `}` | BP Native Event |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `FGuid GetPartyId(const AActor* PartyMember) const` | BP Native Event | Returns the unique identifier of the party that this actor belongs to, or invalid GUID if solo. |
+| `void GetPartyMembers(const AActor* Requester, TArray<AActor*>& OutMembers) const` | BP Native Event | Fills OutMembers with all active actors currently in the same party as Requester. |
+| `bool AreInSameParty(const AActor* ActorA, const AActor* ActorB) const` | BP Native Event | Returns true if ActorA and ActorB belong to the same active party. |
+| `FGameplayTag GetMemberZoneTag(const AActor* PartyMember) const` | BP Native Event | Returns the current zone scope tag of a party member for cross-world co-op isolation. |
 
-### `UCompositeObjectiveDefinition` (`Source\GameplayQuestFramework\Public\Objectives\CompositeObjectiveDefinition.h`)
+### `UCompositeObjectiveDefinition` (`Source/GameplayQuestFramework/Public/Objectives/CompositeObjectiveDefinition.h`)
 
-| Signature | Access |
-| :--- | :---: |
-| `}` | BP Callable |
+| Function Signature | Access | Purpose |
+| :--- | :---: | :--- |
+| `bool EvaluateCompleted(const TSet<FGameplayTag>& CompletedObjectiveTags) const` | BP Callable | Evaluates if composite condition is satisfied based on an external completed tags lookup. |
