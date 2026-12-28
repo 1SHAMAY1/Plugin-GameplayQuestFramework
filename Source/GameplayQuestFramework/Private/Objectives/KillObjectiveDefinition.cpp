@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "Objectives/KillObjectiveDefinition.h"
 #include "GameplayQuestTags.h"
@@ -20,7 +20,6 @@ bool UKillObjectiveDefinition::MatchesEvent_Implementation(const FGameplayQuestE
 		return false;
 	}
 
-	// 1. Target Tag match (either in ContextTags or on TargetActor)
 	if (TargetTag.IsValid())
 	{
 		bool bFoundTag = Payload.HasContextTag(TargetTag);
@@ -35,7 +34,6 @@ bool UKillObjectiveDefinition::MatchesEvent_Implementation(const FGameplayQuestE
 		}
 	}
 
-	// 2. Target Actor Class filter
 	if (TargetActorClass && Payload.TargetActor)
 	{
 		if (!Payload.TargetActor->IsA(TargetActorClass))
@@ -44,7 +42,6 @@ bool UKillObjectiveDefinition::MatchesEvent_Implementation(const FGameplayQuestE
 		}
 	}
 
-	// 3. Context Query match (weapon, precision, damage type)
 	if (!ContextQuery.IsEmpty() && !Payload.MatchesTagQuery(ContextQuery))
 	{
 		return false;

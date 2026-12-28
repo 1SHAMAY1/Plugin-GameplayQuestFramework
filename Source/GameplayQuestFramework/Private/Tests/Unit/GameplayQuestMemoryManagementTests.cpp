@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -24,7 +24,6 @@ bool FGameplayQuestWeakPointerSafetyTest::RunTest(const FString& Parameters)
 {
 	using namespace GameplayQuestTags;
 
-	// 1. Construct payload with null object pointers
 	FGameplayQuestEventPayload NullActorPayload;
 	NullActorPayload.EventTag = TAG_Quest_Event_Interact.GetTag();
 	NullActorPayload.Instigator = nullptr;
@@ -33,7 +32,6 @@ bool FGameplayQuestWeakPointerSafetyTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Null Instigator should be nullptr"), NullActorPayload.Instigator == nullptr);
 	TestTrue(TEXT("Null TargetActor should be nullptr"), NullActorPayload.TargetActor == nullptr);
 
-	// 2. Broadcast with null actor - should safely return early and not crash
 	UGameplayQuestFunctionLibrary::BroadcastQuestEvent(nullptr, NullActorPayload);
 	TestTrue(TEXT("Broadcasting with null world context handled safely"), true);
 
@@ -53,7 +51,6 @@ bool FGameplayQuestSoftObjectRefTest::RunTest(const FString& Parameters)
 {
 	using namespace GameplayQuestTags;
 
-	// 1. Instantiate Quest Giver Component
 	UGameplayQuestGiverComponent* GiverComp = NewObject<UGameplayQuestGiverComponent>();
 	TestNotNull(TEXT("GameplayQuestGiverComponent must instantiate"), GiverComp);
 
@@ -62,17 +59,14 @@ bool FGameplayQuestSoftObjectRefTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// 2. Create in-memory quest definition
 	UGameplayQuestDefinition* InMemoryQuest = NewObject<UGameplayQuestDefinition>();
 	InMemoryQuest->QuestTag = TAG_Quest_Status_Active.GetTag();
 
-	// 3. Add to soft reference list
 	TSoftObjectPtr<UGameplayQuestDefinition> SoftQuestRef(InMemoryQuest);
 	TestTrue(TEXT("Soft object pointer resolves in-memory object"), SoftQuestRef.Get() == InMemoryQuest);
 
 	GiverComp->SoftOfferedQuests.Add(SoftQuestRef);
 
-	// 4. Query offered quests via interface method
 	TArray<FGameplayTag> OfferedTags;
 	GiverComp->GetOfferedQuests_Implementation(nullptr, OfferedTags);
 

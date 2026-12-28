@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "GameplayQuestFunctionLibrary.h"
 #include "GameplayQuestManagerComponent.h"
@@ -19,7 +19,6 @@ UGameplayQuestManagerComponent* UGameplayQuestFunctionLibrary::GetQuestManager(c
 		return nullptr;
 	}
 
-	// 1. Direct Interface Check (O(1))
 	if (TargetActor->Implements<UGameplayQuestManagerInterface>())
 	{
 		if (UGameplayQuestManagerComponent* Comp = IGameplayQuestManagerInterface::Execute_GetQuestManagerComponent(TargetActor))
@@ -28,13 +27,11 @@ UGameplayQuestManagerComponent* UGameplayQuestFunctionLibrary::GetQuestManager(c
 		}
 	}
 
-	// 2. Direct Component Check
 	if (UGameplayQuestManagerComponent* DirectComp = TargetActor->FindComponentByClass<UGameplayQuestManagerComponent>())
 	{
 		return DirectComp;
 	}
 
-	// 3. Pawn traversal (Check PlayerState, then Controller)
 	if (const APawn* Pawn = Cast<APawn>(TargetActor))
 	{
 		if (const APlayerState* PS = Pawn->GetPlayerState())
@@ -68,7 +65,6 @@ UGameplayQuestManagerComponent* UGameplayQuestFunctionLibrary::GetQuestManager(c
 		}
 	}
 
-	// 4. Controller traversal (Check PlayerState)
 	if (const AController* Controller = Cast<AController>(TargetActor))
 	{
 		if (const APlayerState* PS = Controller->PlayerState)
@@ -162,14 +158,12 @@ void UGameplayQuestFunctionLibrary::BroadcastQuestEvent(
 		return;
 	}
 
-	// 1. Dispatch through zero-tick World Event Subsystem (inverted interest table)
 	if (UGameplayQuestEventSubsystem* EventSubsystem = World->GetSubsystem<UGameplayQuestEventSubsystem>())
 	{
 		FGameplayQuestEventPayload MutablePayload = Payload;
 		EventSubsystem->BroadcastQuestEvent(MutablePayload);
 	}
 
-	// 2. Direct fallback dispatch if Instigator has a manager component not registered
 	if (Payload.Instigator)
 	{
 		if (UGameplayQuestManagerComponent* Manager = GetQuestManager(Payload.Instigator))

@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -23,7 +23,6 @@ bool FGameplayQuestManagerResolutionTest::RunTest(const FString& Parameters)
 
 	if (World)
 	{
-		// 1. Direct Interface resolution
 		AMockQuestOwnerActor* OwnerActor = World->SpawnActor<AMockQuestOwnerActor>();
 		TestNotNull(TEXT("OwnerActor must spawn"), OwnerActor);
 
@@ -31,7 +30,6 @@ bool FGameplayQuestManagerResolutionTest::RunTest(const FString& Parameters)
 		TestNotNull(TEXT("GetQuestManager must resolve via IGameplayQuestManagerInterface"), ResolvedComp);
 		TestEqual(TEXT("Resolved component must match MockManagerComponent"), ResolvedComp, OwnerActor->MockManagerComponent.Get());
 
-		// 2. Direct component fallback resolution on a plain actor
 		AActor* PlainActor = World->SpawnActor<AActor>();
 		TestNotNull(TEXT("PlainActor must spawn"), PlainActor);
 		UGameplayQuestManagerComponent* DirectComp = NewObject<UGameplayQuestManagerComponent>(PlainActor);
@@ -41,7 +39,6 @@ bool FGameplayQuestManagerResolutionTest::RunTest(const FString& Parameters)
 		TestNotNull(TEXT("GetQuestManager must fallback to FindComponentByClass"), FallbackResolved);
 		TestEqual(TEXT("Fallback component must match DirectComp"), FallbackResolved, DirectComp);
 
-		// 3. Null actor query
 		TestNull(TEXT("Null actor must return null manager"), UGameplayQuestFunctionLibrary::GetQuestManager(nullptr));
 
 		OwnerActor->Destroy();

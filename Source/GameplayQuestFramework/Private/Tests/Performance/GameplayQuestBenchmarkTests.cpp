@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -136,7 +136,6 @@ bool FGameplayQuestPersistenceBenchmarkTest::RunTest(const FString& Parameters)
 		SaveData.ActiveQuests.Add(QuestRec);
 	}
 
-	// 1. Binary Benchmark
 	const double BinaryStart = FPlatformTime::Seconds();
 	TArray<uint8> BinaryBuffer;
 	SaveData.ExportToBinary(BinaryBuffer);
@@ -150,7 +149,6 @@ bool FGameplayQuestPersistenceBenchmarkTest::RunTest(const FString& Parameters)
 
 	TestEqual(TEXT("Binary loaded count must match"), LoadedBinaryData.ActiveQuests.Num(), 500);
 
-	// 2. JSON Benchmark
 	const double JsonStart = FPlatformTime::Seconds();
 	FString JsonString;
 	const bool bJsonExport = SaveData.ExportToJson(JsonString);

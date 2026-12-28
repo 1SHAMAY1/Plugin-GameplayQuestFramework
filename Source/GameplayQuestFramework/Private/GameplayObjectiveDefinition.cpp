@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "GameplayObjectiveDefinition.h"
 #include "GameplayQuestTags.h"
@@ -20,7 +20,6 @@ FGameplayTag UGameplayObjectiveDefinition::GetEventChannelTag_Implementation() c
 
 bool UGameplayObjectiveDefinition::MatchesEvent_Implementation(const FGameplayQuestEventPayload& Payload) const
 {
-	// 1. Zone Scope Filtering: If this objective requires a specific zone, reject events from other zones
 	if (ZoneScopeTag.IsValid())
 	{
 		if (!Payload.ZoneTag.IsValid() || !Payload.ZoneTag.MatchesTag(ZoneScopeTag))
@@ -29,7 +28,6 @@ bool UGameplayObjectiveDefinition::MatchesEvent_Implementation(const FGameplayQu
 		}
 	}
 
-	// 2. Channel match
 	const FGameplayTag Channel = GetEventChannelTag();
 	if (Channel.IsValid() && !Payload.EventTag.MatchesTag(Channel))
 	{

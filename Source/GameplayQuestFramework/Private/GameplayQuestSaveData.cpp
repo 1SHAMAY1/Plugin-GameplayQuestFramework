@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "GameplayQuestSaveData.h"
 #include "GameplayQuestSettings.h"
@@ -24,14 +24,12 @@ void FGameplayQuestSaveData::ExportToBinary(TArray<uint8>& OutBytes) const
 	OutBytes.Reset();
 	FMemoryWriter MemoryWriter(OutBytes, true);
 
-	// 1. Header: SchemaVersion & CharacterGuid
 	int32 WrittenSchema = SchemaVersion;
 	MemoryWriter << WrittenSchema;
 
 	FGuid GuidCopy = CharacterGuid;
 	MemoryWriter << GuidCopy;
 
-	// 2. Active Quests
 	int32 ActiveCount = ActiveQuests.Num();
 	MemoryWriter << ActiveCount;
 
@@ -62,7 +60,6 @@ void FGameplayQuestSaveData::ExportToBinary(TArray<uint8>& OutBytes) const
 		}
 	}
 
-	// 3. Completed Quests
 	int32 CompletedNum = CompletedQuests.Num();
 	MemoryWriter << CompletedNum;
 	for (auto It = CompletedQuests.CreateConstIterator(); It; ++It)
@@ -71,7 +68,6 @@ void FGameplayQuestSaveData::ExportToBinary(TArray<uint8>& OutBytes) const
 		MemoryWriter << TagStr;
 	}
 
-	// 4. Failed Quests
 	int32 FailedNum = FailedQuests.Num();
 	MemoryWriter << FailedNum;
 	for (auto It = FailedQuests.CreateConstIterator(); It; ++It)
@@ -90,7 +86,6 @@ bool FGameplayQuestSaveData::ImportFromBinary(const TArray<uint8>& InBytes)
 
 	FMemoryReader MemoryReader(InBytes, true);
 
-	// 1. Header
 	int32 ReadSchema = 0;
 	MemoryReader << ReadSchema;
 
@@ -107,7 +102,6 @@ bool FGameplayQuestSaveData::ImportFromBinary(const TArray<uint8>& InBytes)
 
 	MemoryReader << CharacterGuid;
 
-	// 2. Active Quests
 	int32 ActiveCount = 0;
 	MemoryReader << ActiveCount;
 	ActiveQuests.Empty(ActiveCount);
@@ -155,7 +149,6 @@ bool FGameplayQuestSaveData::ImportFromBinary(const TArray<uint8>& InBytes)
 		ActiveQuests.Add(QuestRec);
 	}
 
-	// 3. Completed Quests
 	int32 CompletedNum = 0;
 	MemoryReader << CompletedNum;
 	CompletedQuests.Reset();
@@ -166,7 +159,6 @@ bool FGameplayQuestSaveData::ImportFromBinary(const TArray<uint8>& InBytes)
 		CompletedQuests.AddTag(FGameplayTag::RequestGameplayTag(FName(*TagStr), false));
 	}
 
-	// 4. Failed Quests
 	int32 FailedNum = 0;
 	MemoryReader << FailedNum;
 	FailedQuests.Reset();

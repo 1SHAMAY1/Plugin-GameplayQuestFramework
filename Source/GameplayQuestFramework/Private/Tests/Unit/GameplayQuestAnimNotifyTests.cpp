@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -26,7 +26,6 @@ bool FGameplayQuestAnimNotifyBroadcastTest::RunTest(const FString& Parameters)
 {
 	using namespace GameplayQuestTags;
 
-	// 1. Instantiation and default state
 	UAnimNotify_GameplayQuestEvent* NotifyInstance = NewObject<UAnimNotify_GameplayQuestEvent>();
 	TestNotNull(TEXT("UAnimNotify_GameplayQuestEvent should be instantiable"), NotifyInstance);
 
@@ -39,7 +38,6 @@ bool FGameplayQuestAnimNotifyBroadcastTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Default Quantity should be 1"), NotifyInstance->Quantity, 1);
 	TestTrue(TEXT("GetNotifyName_Implementation returns valid description"), NotifyInstance->GetNotifyName_Implementation().Contains(TEXT("Interact")));
 
-	// 2. Custom configuration
 	NotifyInstance->EventChannelTag = TAG_Quest_Event_Custom.GetTag();
 	NotifyInstance->TargetTag = TAG_Target_Enemy_Goblin.GetTag();
 	NotifyInstance->Quantity = 3;
@@ -48,7 +46,6 @@ bool FGameplayQuestAnimNotifyBroadcastTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Configured quantity should be 3"), NotifyInstance->Quantity, 3);
 	TestTrue(TEXT("Configured TargetTag is valid"), NotifyInstance->TargetTag == TAG_Target_Enemy_Goblin.GetTag());
 
-	// 3. Graceful null handling
 	NotifyInstance->Notify(nullptr, nullptr, FAnimNotifyEventReference());
 	TestTrue(TEXT("Null MeshComp handled gracefully without crash"), true);
 
@@ -68,7 +65,6 @@ bool FGameplayQuestAnimNotifyStateWindowTest::RunTest(const FString& Parameters)
 {
 	using namespace GameplayQuestTags;
 
-	// 1. Instantiation
 	UAnimNotifyState_GameplayQuestWindow* WindowNotify = NewObject<UAnimNotifyState_GameplayQuestWindow>();
 	TestNotNull(TEXT("UAnimNotifyState_GameplayQuestWindow should be instantiable"), WindowNotify);
 
@@ -77,7 +73,6 @@ bool FGameplayQuestAnimNotifyStateWindowTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// 2. Configuration
 	WindowNotify->BeginEventTag = TAG_Quest_Event_Custom.GetTag();
 	WindowNotify->EndEventTag = TAG_Quest_Event_Interact.GetTag();
 	WindowNotify->WindowContextTags.AddTag(TAG_Quest_Event_Interact.GetTag());
@@ -86,7 +81,6 @@ bool FGameplayQuestAnimNotifyStateWindowTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("EndEventTag is set"), WindowNotify->EndEventTag == TAG_Quest_Event_Interact.GetTag());
 	TestTrue(TEXT("WindowContextTags has tag"), WindowNotify->WindowContextTags.HasTag(TAG_Quest_Event_Interact.GetTag()));
 
-	// 3. Graceful null handling
 	WindowNotify->NotifyBegin(nullptr, nullptr, 1.5f, FAnimNotifyEventReference());
 	WindowNotify->NotifyEnd(nullptr, nullptr, FAnimNotifyEventReference());
 	TestTrue(TEXT("Null MeshComp calls in AnimNotifyState handled safely"), true);

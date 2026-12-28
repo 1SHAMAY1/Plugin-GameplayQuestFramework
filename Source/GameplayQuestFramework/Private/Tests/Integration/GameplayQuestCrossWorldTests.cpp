@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -35,7 +35,6 @@ bool FGameplayQuestCrossLevelTravelHydrationTest::RunTest(const FString& Paramet
 		UGameplayQuestDataSubsystem* DataSubsystem = NewObject<UGameplayQuestDataSubsystem>(GameInstance);
 		TestNotNull(TEXT("GameplayQuestDataSubsystem must be valid"), DataSubsystem);
 
-		// 1. In World A (e.g. Zone.Town), Player completes partial objective and initiates level transition
 		const FGuid PlayerGuid = FGuid::NewGuid();
 		const TArray<uint8> WorldAQuestBlob = { 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF };
 
@@ -43,7 +42,6 @@ bool FGameplayQuestCrossLevelTravelHydrationTest::RunTest(const FString& Paramet
 		DataSubsystem->CachePlayerQuestsForTravel(PlayerGuid, WorldAQuestBlob);
 		TestTrue(TEXT("Travel cache must hold player data"), DataSubsystem->HasTravelCacheForPlayer(PlayerGuid));
 
-		// 2. Simulate World B loading and zone setup
 		UWorld* WorldB = UWorld::CreateWorld(EWorldType::Game, false);
 		TestNotNull(TEXT("WorldB must be created"), WorldB);
 
@@ -56,7 +54,6 @@ bool FGameplayQuestCrossLevelTravelHydrationTest::RunTest(const FString& Paramet
 			EventSubsystemB->SetWorldZoneTag(TAG_Zone_Default.GetTag());
 			TestTrue(TEXT("WorldB zone tag must match"), EventSubsystemB->GetWorldZoneTag() == TAG_Zone_Default.GetTag());
 
-			// 3. Player arrives in World B and hydrates quest state from GameInstance cache
 			TArray<uint8> RestoredBlob;
 			const bool bHydrated = DataSubsystem->RestorePlayerQuestsFromTravel(PlayerGuid, RestoredBlob);
 			TestTrue(TEXT("Hydration upon arrival in World B must succeed"), bHydrated);
@@ -64,7 +61,6 @@ bool FGameplayQuestCrossLevelTravelHydrationTest::RunTest(const FString& Paramet
 			TestEqual(TEXT("First byte must match World A data"), RestoredBlob[0], (uint8)0xAA);
 			TestEqual(TEXT("Last byte must match World A data"), RestoredBlob[5], (uint8)0xFF);
 
-			// 4. Cache must be consumed so duplicate hydrations don't reapply stale state
 			TestFalse(TEXT("Player travel cache should now be cleared"), DataSubsystem->HasTravelCacheForPlayer(PlayerGuid));
 
 			WorldB->DestroyWorld(false);

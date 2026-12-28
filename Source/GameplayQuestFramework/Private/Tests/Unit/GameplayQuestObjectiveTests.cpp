@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -40,20 +40,17 @@ bool FGameplayQuestKillConditionEvaluationTest::RunTest(const FString& Parameter
 		KillObj->TargetTag = TargetGoblin;
 		KillObj->RequiredCount = 5;
 
-		// 1. Matching payload with TargetGoblin in context
 		FGameplayQuestEventPayload MatchingPayload(TAG_Quest_Event_Kill.GetTag(), nullptr, 1);
 		MatchingPayload.ContextTags.AddTag(TargetGoblin);
 
 		TestTrue(TEXT("Matching target payload should be accepted"), KillObj->MatchesEvent(MatchingPayload));
 		TestEqual(TEXT("Progress yield should equal 1"), KillObj->EvaluateProgressYield(MatchingPayload), 1);
 
-		// 2. Non-matching target
 		FGameplayQuestEventPayload NonMatchingPayload(TAG_Quest_Event_Kill.GetTag(), nullptr, 1);
 		NonMatchingPayload.ContextTags.AddTag(TargetOrc);
 
 		TestFalse(TEXT("Non-matching target payload should be rejected"), KillObj->MatchesEvent(NonMatchingPayload));
 
-		// 3. Wrong channel payload
 		FGameplayQuestEventPayload WrongChannelPayload(TAG_Quest_Event_Collect.GetTag(), nullptr, 1);
 		WrongChannelPayload.ContextTags.AddTag(TargetGoblin);
 
@@ -87,17 +84,14 @@ bool FGameplayQuestZoneScopeFilteringTest::RunTest(const FString& Parameters)
 		KillObj->ObjectiveTag = TAG_Quest_Objective_Status_Active.GetTag();
 		KillObj->ZoneScopeTag = ZoneDungeon;
 
-		// 1. Event from Dungeon zone should match
 		FGameplayQuestEventPayload DungeonPayload(TAG_Quest_Event_Kill.GetTag(), nullptr, 1);
 		DungeonPayload.ZoneTag = ZoneDungeon;
 		TestTrue(TEXT("Dungeon-stamped event should match Dungeon-scoped objective"), KillObj->MatchesEvent(DungeonPayload));
 
-		// 2. Event from Hub zone should be rejected
 		FGameplayQuestEventPayload HubPayload(TAG_Quest_Event_Kill.GetTag(), nullptr, 1);
 		HubPayload.ZoneTag = ZoneHub;
 		TestFalse(TEXT("Hub-stamped event should be rejected by Dungeon-scoped objective"), KillObj->MatchesEvent(HubPayload));
 
-		// 3. Clear zone scope: objective accepts events from any zone
 		KillObj->ZoneScopeTag = FGameplayTag();
 		TestTrue(TEXT("Unscoped objective should accept Hub events"), KillObj->MatchesEvent(HubPayload));
 		TestTrue(TEXT("Unscoped objective should accept Dungeon events"), KillObj->MatchesEvent(DungeonPayload));
@@ -217,7 +211,6 @@ bool FGameplayQuestCompositeConditionEvaluationTest::RunTest(const FString& Para
 		CompositeObj->SubObjectives.Add(ChildA);
 		CompositeObj->SubObjectives.Add(ChildB);
 
-		// 1. AllRequired (AND) mode
 		CompositeObj->CompositeOperation = EGameplayQuestCompositeOperation::AllRequired;
 
 		TSet<FGameplayTag> CompletedTags;
@@ -227,7 +220,6 @@ bool FGameplayQuestCompositeConditionEvaluationTest::RunTest(const FString& Para
 		CompletedTags.Add(TagB);
 		TestTrue(TEXT("AND mode should succeed when ChildA and ChildB are completed"), CompositeObj->EvaluateCompleted(CompletedTags));
 
-		// 2. AnyRequired (OR) mode
 		CompositeObj->CompositeOperation = EGameplayQuestCompositeOperation::AnyRequired;
 		CompositeObj->RequiredCompletedCount = 1;
 

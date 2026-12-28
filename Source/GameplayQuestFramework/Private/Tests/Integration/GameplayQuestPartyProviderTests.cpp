@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -33,7 +33,6 @@ bool FGameplayQuestPartyProviderMembershipTest::RunTest(const FString& Parameter
 		TestNotNull(TEXT("PlayerB must spawn"), PlayerB);
 		TestNotNull(TEXT("SoloPlayer must spawn"), SoloPlayer);
 
-		// 1. Setup party with PlayerA and PlayerB
 		PartyProvider->PartyMembers.Add(PlayerA);
 		PartyProvider->PartyMembers.Add(PlayerB);
 		PartyProvider->MemberZoneTag = TAG_Zone_Default.GetTag();
@@ -44,7 +43,6 @@ bool FGameplayQuestPartyProviderMembershipTest::RunTest(const FString& Parameter
 
 		if (Provider)
 		{
-			// 2. Party ID validation
 			FGuid PartyId = IGameplayQuestPartyProvider::Execute_GetPartyId(PartyProvider, PlayerA);
 			if (!PartyId.IsValid())
 			{
@@ -52,7 +50,6 @@ bool FGameplayQuestPartyProviderMembershipTest::RunTest(const FString& Parameter
 			}
 			TestTrue(TEXT("PartyId must be a valid GUID"), PartyId.IsValid());
 
-			// 3. Party membership evaluation
 			bool bSameParty = IGameplayQuestPartyProvider::Execute_AreInSameParty(PartyProvider, PlayerA, PlayerB);
 			if (!bSameParty)
 			{
@@ -67,7 +64,6 @@ bool FGameplayQuestPartyProviderMembershipTest::RunTest(const FString& Parameter
 			}
 			TestFalse(TEXT("PlayerA and SoloPlayer should NOT be in the same party"), bSoloSameParty);
 
-			// 4. Party members list retrieval
 			TArray<AActor*> RetrievedMembers;
 			IGameplayQuestPartyProvider::Execute_GetPartyMembers(PartyProvider, PlayerA, RetrievedMembers);
 			if (RetrievedMembers.Num() == 0)
@@ -79,7 +75,6 @@ bool FGameplayQuestPartyProviderMembershipTest::RunTest(const FString& Parameter
 			TestTrue(TEXT("RetrievedMembers must contain PlayerB"), RetrievedMembers.Contains(PlayerB));
 			TestFalse(TEXT("RetrievedMembers must NOT contain SoloPlayer"), RetrievedMembers.Contains(SoloPlayer));
 
-			// 5. Zone query
 			FGameplayTag ZoneTag = IGameplayQuestPartyProvider::Execute_GetMemberZoneTag(PartyProvider, PlayerA);
 			if (!ZoneTag.IsValid())
 			{

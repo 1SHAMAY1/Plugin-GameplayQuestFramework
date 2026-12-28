@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "GameplayQuestManagerComponent.h"
 #include "GameplayQuestDefinition.h"
@@ -778,14 +778,11 @@ bool UGameplayQuestManagerComponent::ImportSaveData(const FGameplayQuestSaveData
 		return false;
 	}
 
-	// 1. Restore completed and failed quests
 	CompletedQuestTags = InSaveData.CompletedQuests;
 	FailedQuestTags = InSaveData.FailedQuests;
 
-	// 2. Clear current active quests
 	ActiveQuestList.Items.Empty();
 
-	// 3. Hydrate active quests
 	for (const FGameplayQuestSaveRecord& QuestSave : InSaveData.ActiveQuests)
 	{
 		if (!QuestSave.QuestTag.IsValid())

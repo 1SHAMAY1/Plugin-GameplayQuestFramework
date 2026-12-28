@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -50,17 +50,14 @@ bool FGameplayQuestLifecycleStateTransitionsTest::RunTest(const FString& Paramet
 		Stage0.Objectives.Add(KillObj);
 		QuestDef->Stages.Add(Stage0);
 
-		// 1. Initial State
 		TestEqual(TEXT("Initial quest status must be NotStarted"), Manager->GetQuestStatus(SampleQuestTag), TAG_Quest_Status_NotStarted.GetTag());
 		TestFalse(TEXT("Quest should not be active initially"), Manager->IsQuestActive(SampleQuestTag));
 
-		// 2. Accept Quest
 		const bool bAccepted = Manager->AcceptQuest(QuestDef);
 		TestTrue(TEXT("AcceptQuest should succeed"), bAccepted);
 		TestTrue(TEXT("Quest should now be active"), Manager->IsQuestActive(SampleQuestTag));
 		TestEqual(TEXT("Quest status must be InProgress"), Manager->GetQuestStatus(SampleQuestTag), TAG_Quest_Status_Active_InProgress.GetTag());
 
-		// 3. Advance Objective Progress partially
 		const bool bAdvanced1 = Manager->AdvanceObjectiveProgress(SampleQuestTag, KillObj->ObjectiveTag, 1);
 		TestTrue(TEXT("First advance should succeed"), bAdvanced1);
 		const FGameplayQuestRecord* Record = Manager->GetActiveQuestRecord(SampleQuestTag);
@@ -76,7 +73,6 @@ bool FGameplayQuestLifecycleStateTransitionsTest::RunTest(const FString& Paramet
 			}
 		}
 
-		// 4. Complete Objective -> Complete Stage 0 -> Auto Complete Quest
 		const bool bAdvanced2 = Manager->AdvanceObjectiveProgress(SampleQuestTag, KillObj->ObjectiveTag, 1);
 		TestTrue(TEXT("Second advance should complete quest"), bAdvanced2);
 		TestTrue(TEXT("Quest should now be marked completed"), Manager->IsQuestCompleted(SampleQuestTag));

@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "GameplayQuestModule.h"
 
@@ -43,31 +43,26 @@ void FGameplayQuestFrameworkModule::StartupModule()
 		const FVector2D Icon16(16.0f, 16.0f);
 		const FVector2D Icon64(64.0f, 64.0f);
 
-		// 1. UGameplayQuestManagerComponent
 		StyleSetInstance->Set("ClassIcon.GameplayQuestManagerComponent",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayQuestManagerComponent_16"), TEXT(".png")), Icon16));
 		StyleSetInstance->Set("ClassThumbnail.GameplayQuestManagerComponent",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayQuestManagerComponent_64"), TEXT(".png")), Icon64));
 
-		// 2. UGameplayQuestGiverComponent
 		StyleSetInstance->Set("ClassIcon.GameplayQuestGiverComponent",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayQuestGiverComponent_16"), TEXT(".png")), Icon16));
 		StyleSetInstance->Set("ClassThumbnail.GameplayQuestGiverComponent",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayQuestGiverComponent_64"), TEXT(".png")), Icon64));
 
-		// 3. UGameplayQuestDefinition
 		StyleSetInstance->Set("ClassIcon.GameplayQuestDefinition",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayQuestDefinition_16"), TEXT(".png")), Icon16));
 		StyleSetInstance->Set("ClassThumbnail.GameplayQuestDefinition",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayQuestDefinition_64"), TEXT(".png")), Icon64));
 
-		// 4. UGameplayObjectiveDefinition
 		StyleSetInstance->Set("ClassIcon.GameplayObjectiveDefinition",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayObjectiveDefinition_16"), TEXT(".png")), Icon16));
 		StyleSetInstance->Set("ClassThumbnail.GameplayObjectiveDefinition",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayObjectiveDefinition_64"), TEXT(".png")), Icon64));
 
-		// 5. AGameplayQuestTriggerVolume
 		StyleSetInstance->Set("ClassIcon.GameplayQuestTriggerVolume",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/GameplayQuestTriggerVolume_16"), TEXT(".png")), Icon16));
 		StyleSetInstance->Set("ClassThumbnail.GameplayQuestTriggerVolume",

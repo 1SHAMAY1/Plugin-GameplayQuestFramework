@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -44,10 +44,8 @@ bool FGameplayQuestInvertedTagIndexRoutingTest::RunTest(const FString& Parameter
 		TestNotNull(TEXT("CompA must be valid"), CompA);
 		TestNotNull(TEXT("CompB must be valid"), CompB);
 
-		// 1. Initial channel state
 		TestEqual(TEXT("Initial channel count should be 0"), EventSubsystem->GetChannelCount(), 0);
 
-		// 2. Register CompA for Kill events only, CompB for Collect events only
 		EventSubsystem->RegisterEventListener(TAG_Quest_Event_Kill.GetTag(), CompA);
 		EventSubsystem->RegisterEventListener(TAG_Quest_Event_Collect.GetTag(), CompB);
 
@@ -55,16 +53,13 @@ bool FGameplayQuestInvertedTagIndexRoutingTest::RunTest(const FString& Parameter
 		TestEqual(TEXT("Kill channel listeners count should be 1"), EventSubsystem->GetListenerCountForTag(TAG_Quest_Event_Kill.GetTag()), 1);
 		TestEqual(TEXT("Collect channel listeners count should be 1"), EventSubsystem->GetListenerCountForTag(TAG_Quest_Event_Collect.GetTag()), 1);
 
-		// 3. Dispatch Kill Event - verify zone stamping
 		FGameplayQuestEventPayload KillPayload(TAG_Quest_Event_Kill.GetTag(), ActorA, 1);
 		EventSubsystem->BroadcastQuestEvent(KillPayload);
 		TestTrue(TEXT("Payload ZoneTag should be auto-stamped with default zone"), KillPayload.ZoneTag.IsValid());
 
-		// 4. Unregister listener
 		EventSubsystem->UnregisterEventListener(TAG_Quest_Event_Kill.GetTag(), CompA);
 		TestEqual(TEXT("Kill channel listeners count after unregister should be 0"), EventSubsystem->GetListenerCountForTag(TAG_Quest_Event_Kill.GetTag()), 0);
 
-		// 5. Cleanup
 		ActorA->Destroy();
 		ActorB->Destroy();
 		World->DestroyWorld(false);
